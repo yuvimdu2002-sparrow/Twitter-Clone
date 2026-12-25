@@ -36,7 +36,7 @@ export const signup = async (req, res) => {
         if (newUser) {
             generateToken(newUser._id, res)
             await newUser.save()
-            res.status(200).json({
+            res.status(201).json({
                 username: newUser.username,
                 fullName: newUser.fullName,
                 email: newUser.email,
