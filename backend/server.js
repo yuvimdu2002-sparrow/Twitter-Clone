@@ -7,6 +7,7 @@ import notificationRoute from "./routes/notification.route.js"
 import connectDb from "./db/connectDB.js"
 import cookieParser from "cookie-parser"
 import cloudinary from "cloudinary"
+import cors from "cors"
 
 dotenv.config()
 cloudinary.config({
@@ -19,12 +20,20 @@ const app = express()
 
 const PORT = process.env.PORT || 8000
 
+app.use(cors({
+    origin : "http://localhost:5173",
+    credentials: true
+}))
+
 // app.get("/", (req,res)=>{
 //     res.send("Hello Makkaley...")
 // })
 
 app.use(express.json())
 app.use(cookieParser())
+app.use(express.urlencoded({
+    extended: true
+}))
 app.use("/api/auth", authRoute)
 app.use("/api/users", useRoute)
 app.use("/api/posts", postRoute)

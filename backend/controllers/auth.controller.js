@@ -8,10 +8,23 @@ export const signup = async (req, res) => {
 
         const emailRegex = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
 
+        { username || fullName || email || password ||   res.status(400).json({ error: "All fields are required" })}
+
+        if (!username) {
+            return res.status(400).json({ error: "Username is required" })
+        }
+        if (!fullName) {
+            return res.status(400).json({ error: "Full name is required" })
+        }
+        if (!email) {
+            return res.status(400).json({ error: "Email is required" })
+        }
+        if (!password) {
+            return res.status(400).json({ error:  "Password is required"  })
+        }
         if (!emailRegex.test(email)) {
             return res.status(400).json({ error: "Invalid email Format" })
         }
-
         const existingEmail = await User.findOne({ email })
         const existingUsername = await User.findOne({ username })
 
@@ -37,16 +50,7 @@ export const signup = async (req, res) => {
             generateToken(newUser._id, res)
             await newUser.save()
             res.status(201).json({
-                username: newUser.username,
-                fullName: newUser.fullName,
-                email: newUser.email,
-                password: newUser.password,
-                followers: newUser.followers,
-                following: newUser.following,
-                profileImg: newUser.profileImg,
-                covserImg: newUser.covserImg,
-                bio: newUser.bio,
-                link: newUser.link
+                message:"Account created succesfully"
             })
         }
         else {
@@ -63,6 +67,14 @@ export const signup = async (req, res) => {
 export const login = async (req, res) => {
     try {
         const { username, password } = req.body;
+        { username ||  password ||   res.status(400).json({ error: "All fields are required" })}
+
+        if (!username) {
+            return res.status(400).json({ error: "Username is required" })
+        }
+        if (!password) {
+            return res.status(400).json({ error:  "Password is required"  })
+        }
         const user = await User.findOne({ username })
         const isPasswordCorrect = await bcrypt.compare(password, user?.password || "")
         console.log(isPasswordCorrect)
@@ -71,16 +83,7 @@ export const login = async (req, res) => {
         }
         generateToken(user._id, res)
         res.status(200).json({
-            username: user.username,
-            fullName: user.fullName,
-            email: user.email,
-            password: user.password,
-            followers: user.followers,
-            following: user.following,
-            profileImg: user.profileImg,
-            covserImg: user.covserImg,
-            bio: user.bio,
-            link: user.link
+            message:"Login successfully"
         })
     } catch (error) {
         console.log("Error In Login", error)
@@ -89,10 +92,10 @@ export const login = async (req, res) => {
 }
 
 export const logout = async (req, res) => {
-    try{
-        res.cookie("jwt","",{maxAge:0})
+    try {
+        res.cookie("jwt", "", { maxAge: 0 })
         res.status(200).json({
-            message:"Logout succesfull"
+            message: "Logout succesfull"
         })
     }
     catch (error) {
