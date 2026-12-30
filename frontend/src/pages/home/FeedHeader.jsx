@@ -1,11 +1,9 @@
 
-import React from "react";
-
 const FeedHeader = ({ activeTab, setActiveTab }) => {
   const tabs = ["For you", "Following"];
 
   return (
-    <div className="sticky top-0 z-20 flex border-b border-gray-800 bg-black/90 backdrop-blur-md">
+    <div className="sticky top-0 z-20 flex border-b border-gray-800 bg-black ">
 
       {tabs.map((tab) => (
         <button
@@ -18,7 +16,7 @@ const FeedHeader = ({ activeTab, setActiveTab }) => {
           </span>
 
           {activeTab === tab && (
-            <span className="absolute bottom-3 left-1/2 h-1 w-8 -translate-x-1/2 rounded-full bg-[#009deb]" />
+            <span className="absolute bottom-2 left-1/2 h-1 w-8 -translate-x-1/2 rounded-full bg-[#009deb]" />
           )}
         </button>
       ))}

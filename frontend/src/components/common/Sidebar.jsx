@@ -11,13 +11,9 @@ import {
 import { baseUrl } from '../../constant/url';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { useQueryClient, useMutation } from '@tanstack/react-query';
-
-const navItems = [
-    { label: "Home", icon: HomeIcon, link: "/" },
-    { label: "Notifications", icon: Bell, link: "/notification" },
-    { label: "Profile", icon: User, link: "/profile/:username" },
-];
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
+import ProfileImg from "../../assets/profile.svg"
+import X_img from "../../assets/X_img.svg"
 
 
 function Sidebar() {
@@ -40,8 +36,7 @@ function Sidebar() {
             }
         },
         onSuccess: () => {
-            console.log("Account created Succesfull")
-            queryClient.setQueryData( ["authUser"], null)
+            queryClient.setQueryData(["authUser"], null)
         }
     });
 
@@ -51,34 +46,47 @@ function Sidebar() {
             logout(),
             {
                 loading: 'Logging out...',
-                success:  <b>Logout successfull</b>,
+                success: <b>Logout successfull</b>,
                 error: <b>Logout unsuccessfull</b>,
             }
         )
     }
-     return (
-        <aside className=" text-white flex justify-between lg:w-[275px] shrink-0 max-h-screen  border-r border-gray-800 sticky top-0 flex-col max-md:pr-5 md:px-5 py-4">
 
-            <nav className="space-y-2">
-                <Link to={'/home'} className="inline-block text-4xl font-bold mb-7 md:px-3 mt-2 ">𝕏</Link>
-                {navItems.map(({ label, icon: Icon, link }) => (
-                    <Link
-                        key={label}
-                        to={link}
-                        className={`flex items-center gap-5 md:px-4 py-3 rounded-full text-lg transition w-full `}>
-                        <Icon size={25} strokeWidth={1.8} />
-                        <span className='md:block hidden'>{label}</span>
-                    </Link>
-                ))}
+    const authUser = queryClient.getQueryData(["authUser"])
+
+    const navItems = [
+        { label: "Home", icon: HomeIcon, link: "/" },
+        { label: "Notifications", icon: Bell, link: "/notification" },
+        { label: "Profile", icon: User, link: `/profile/${authUser.username}` },
+    ];
+    return (
+        <aside className=" text-white flex justify-between shrink-0 max-h-screen  border-r border-gray-800 sticky top-0 flex-col pl-2 pr-4  md:px-5 py-4">
+
+            <nav className="space-y-10">
+                <Link to={'/'} className="inline-block text-4xl font-bold  mt-6">
+                    <img src={X_img} className='size-5 md:size-6' alt="xicon" />
+                </Link>
+                <div className="space-y-8">
+                    {navItems.map(({ label, icon: Icon, link }) => (
+                        <Link
+                            key={label}
+                            to={link}
+                            className={`flex items-center gap-5 text-lg transition w-full `}>
+                            <Icon size={25} strokeWidth={1.8} />
+                            <span className='md:block hidden'>{label}</span>
+                        </Link>
+                    ))}
+                </div>
             </nav>
 
             <button className="md:flex items-center gap-3  md:p-3 hover:bg-white/10 rounded-full transition text-left">
-                <img src="https://i.pravatar.cc/150?img=12"
-                    className="w-11 h-11 rounded-full md:block hidden"
-                    alt="Profile" />
+                <Link to={`/profile/${authUser?.username}`}>
+                    <img src={authUser?.profileImg || ProfileImg}
+                        alt="Profile" className='size-10 md:block hidden' />
+                </Link>
                 <div className="flex-1 min-w-0 md:block hidden">
-                    <h4 className="font-bold truncate">Yuvaraj</h4>
-                    <p className="text-gray-500 text-sm truncate">@yuvaraj</p>
+                    <h4 className="font-bold truncate">{authUser?.fullName}</h4>
+                    <p className="text-gray-500 text-sm truncate">@{authUser?.username}</p>
                 </div>
                 <LogOut className='active:scale-90' onClick={handleLogout} size={25} />
             </button>

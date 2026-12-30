@@ -33,11 +33,11 @@ const USerSchema = mongoose.Schema(
         }],
         profileImg: {
             type: String,
-            default: ''
+            default: ""
         },
-        covserImg: {
+        coverImg: {
             type: String,
-            default: ''
+            default: ""
         },
         bio: {
             type: String,

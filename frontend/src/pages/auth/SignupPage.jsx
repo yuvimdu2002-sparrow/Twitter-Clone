@@ -17,6 +17,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { baseUrl } from "../../constant/url";
 import toast from "react-hot-toast";
 import { Oval } from "react-loader-spinner"
+import X_img from "../../assets/X_img.svg"
 
 
 
@@ -98,9 +99,9 @@ const SignupPage = () => {
                 <h2 className="text-3xl max-md:hidden font-bold mb-4">
                     Join today.
                 </h2>
-                <h1 className="text-[250px] font-bold leading-none">
-                    𝕏
-                </h1>
+                <div className="my-10 flex justify-center">
+                    <img src={X_img} className='size-34' alt="xicon" />
+                </div>
 
 
                 <p className="text-gray-400 text-lg my-4 tracking-wide">

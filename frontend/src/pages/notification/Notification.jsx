@@ -3,141 +3,260 @@ import { useState } from "react";
 import {
   Heart,
   UserPlus,
-  MessageCircle,
-  Repeat2,
-  BadgeCheck,
+  Trash2,
+  Bell,
+  BellOff,
 } from "lucide-react";
 
-const notificationData = [
-  {
-    id: 1,
-    type: "like",
-    user: "Alex Johnson",
-    username: "@alex",
-    avatar: "https://i.pravatar.cc/100?img=12",
-    message: "liked your post",
-    time: "2m",
-    verified: true,
-    post: "Building modern applications with React and Tailwind CSS!",
-  },
-  {
-    id: 2,
-    type: "follow",
-    user: "Sarah Williams",
-    username: "@sarah",
-    avatar: "https://i.pravatar.cc/100?img=47",
-    message: "followed you",
-    time: "15m",
-    verified: false,
-  },
-  {
-    id: 3,
-    type: "comment",
-    user: "John Smith",
-    username: "@john",
-    avatar: "https://i.pravatar.cc/100?img=33",
-    message: "replied to your post",
-    time: "1h",
-    verified: false,
-    post: "Great work! Keep sharing your development journey.",
-  },
-  {
-    id: 4,
-    type: "repost",
-    user: "Mike",
-    username: "@mike",
-    avatar: "https://i.pravatar.cc/100?img=15",
-    message: "reposted your post",
-    time: "3h",
-    verified: true,
-    post: "Learning MERN Stack development every day.",
-  },
-];
+import { ClipLoader } from "react-spinners";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-hot-toast";
 
-const tabs = ["All", "Verified", "Mentions"];
+import { baseUrl } from "../../constant/url";
+import ProfileImg from "../../assets/profile.svg";
+
+// Format notification date
+const formatDate = (date) => {
+  const notificationDate = new Date(date);
+  const now = new Date();
+
+  const seconds = Math.floor(
+    (now - notificationDate) / 1000
+  );
+
+  if (Number.isNaN(seconds) || seconds < 0) return "";
+
+  if (seconds < 60) return "Just now";
+
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h`;
+
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d`;
+
+  return notificationDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+};
 
 export default function Notifications() {
+  const queryClient = useQueryClient();
+
   const [activeTab, setActiveTab] = useState("All");
 
-  const filteredNotifications = notificationData.filter((item) => {
-    if (activeTab === "Verified") return item.verified;
-    if (activeTab === "Mentions") return item.type === "comment";
+  // GET NOTIFICATIONS
+  const {
+    data: notifications = [],
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["notifications"],
+    queryFn: async () => {
+      const res = await fetch(`${baseUrl}/api/notifications`, {
+        credentials: "include",
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to fetch notifications");
+      }
+
+      return data;
+    },
+  });
+
+  // DELETE ALL NOTIFICATIONS
+  const { mutate: deleteNotifications, isPending: isDeleting } = useMutation({
+    mutationFn: async () => {
+      const res = await fetch(`${baseUrl}/api/notifications`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to delete notifications");
+      }
+
+      return data;
+    },
+
+    onSuccess: () => {
+      queryClient.setQueryData(["notifications"], []);
+      toast.success("Notifications deleted successfully");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  // FILTER NOTIFICATIONS
+  const filteredNotifications = notifications.filter((item) => {
+    if (activeTab === "Likes") return item.type === "Likes";
+    if (activeTab === "Followers") return item.type === "follow";
     return true;
   });
 
+  // NOTIFICATION ICONS
   const icons = {
-    like: Heart,
+    Likes: Heart,
     follow: UserPlus,
-    comment: MessageCircle,
-    repost: Repeat2,
+  };
+
+  const messages = {
+    Likes: "liked your post",
+    follow: "started following you",
   };
 
   return (
     <div className="min-h-screen w-full border-x border-gray-800 bg-black text-white">
 
-      <header className="sticky top-0 z-10 border-b border-gray-800 bg-black/90 p-4 backdrop-blur">
-        <h1 className="text-xl font-bold">Notifications</h1>
+      {/* HEADER */}
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-800 bg-black p-4 ">
+
+        <div>
+          <h1 className="text-lg font-semibold">Notifications</h1>
+        </div>
+
+        {notifications.length > 0 && (
+          <button
+            onClick={() => deleteNotifications()}
+            disabled={isDeleting}
+            title="Delete all notifications"
+            className="rounded-full p-2 text-gray-500 transition hover:bg-red-500/10 hover:text-red-500 disabled:opacity-50"
+          >
+            {isDeleting ? (
+              <ClipLoader size={17} color="#ef4444" />
+            ) : (
+              <Trash2 size={19} />
+            )}
+          </button>
+        )}
+
       </header>
 
+      {/* FILTER TABS */}
       <div className="flex border-b border-gray-800">
-        {tabs.map((tab) => (
+
+        {["All", "Likes", "Followers"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`flex-1 border-b-4 p-4 text-sm font-semibold transition ${
-              activeTab === tab
-                ? "border-blue-500 text-white"
-                : "border-transparent text-gray-500 hover:bg-gray-900"
-            }`}
+            className={`relative flex-1  px-4 pb-5  pt-4 text-sm font-semibold transition`}
           >
             {tab}
+            {activeTab === tab && (
+            <span className="absolute bottom-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-[#009deb]" />
+          )}
           </button>
         ))}
+
       </div>
 
-      {filteredNotifications.map((item) => {
-        const Icon = icons[item.type];
+      {/* LOADING */}
+      {isLoading && (
+        <div className="flex justify-center py-16">
+          <ClipLoader color="#3b82f6" size={30} />
+        </div>
+      )}
+
+      {/* ERROR */}
+      {isError && (
+        <div className="p-8 text-center text-sm text-red-400">
+          Failed to load notifications. Please try again.
+        </div>
+      )}
+
+      {/* EMPTY STATE */}
+      {!isLoading && !isError && filteredNotifications.length === 0 && (
+        <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
+
+          <div className="mb-4 rounded-full bg-gray-900 p-5">
+            <BellOff size={32} className="text-gray-500" />
+          </div>
+
+          <h2 className="text-lg font-bold text-white">
+            No notifications yet
+          </h2>
+
+        </div>
+      )}
+
+      {/* NOTIFICATION LIST */}
+      {!isLoading && !isError && filteredNotifications.map((item) => {
+
+        const Icon = icons[item.type] || Bell;
+
+        const message =
+          messages[item.type] || "interacted with you";
 
         return (
           <div
-            key={item.id}
-            className="flex gap-4 border-b border-gray-800 p-4 transition hover:bg-gray-950"
+            key={item._id}
+            className={`flex gap-4 border-b border-gray-800 p-4 transition hover:bg-gray-950 ${
+              !item.read ? "bg-blue-500/[0.04]" : ""
+            }`}
           >
-            <div className="pt-1 text-blue-500">
-              <Icon size={22} />
+
+            {/* NOTIFICATION ICON */}
+            <div className="pt-2 text-blue-500">
+              <Icon
+                size={22}
+                fill={item.type === "Likes" ? "red" : "none"}
+              />
             </div>
 
+            {/* USER DETAILS */}
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
+
+              <div className="flex items-start gap-3">
+
                 <img
-                  src={item.avatar}
-                  alt={item.user}
-                  className="h-10 w-10 rounded-full"
+                  src={item.from?.profileImg || ProfileImg}
+                  alt={item.from?.username || "User"}
+                  className="size-10 shrink-0 rounded-full border border-gray-800 object-cover"
                 />
 
-                <div className="min-w-0">
-                  <p className="flex flex-wrap items-center gap-1 text-sm font-bold">
-                    {item.user}
-                    {item.verified && (
-                      <BadgeCheck size={15} className="text-blue-400" />
-                    )}
-                    <span className="font-normal text-gray-500">
-                      {item.username} · {item.time}
+                <div className="min-w-0 flex-1">
+
+                  <p className="break-words text-sm leading-6">
+
+                    <span className="font-bold text-white">
+                      {item.from?.username || "Unknown user"}
                     </span>
+
+                    <span className="ml-1 text-gray-400">
+                      {message}
+                    </span>
+
                   </p>
-                  <p className="text-sm text-gray-400">{item.message}</p>
+
+                  <p className="mt-1 text-xs text-gray-500">
+                    @{item.from?.username || "unknown"} · {formatDate(item.createdAt)}
+                  </p>
+
                 </div>
+
+                {/* UNREAD INDICATOR */}
+                {!item.read && (
+                  <span className="mt-2 size-2 shrink-0 rounded-full bg-blue-500" />
+                )}
+
               </div>
 
-              {item.post && (
-                <p className="mt-3 rounded-xl border border-gray-800 p-3 text-sm text-gray-400">
-                  {item.post}
-                </p>
-              )}
             </div>
+
           </div>
         );
       })}
+
     </div>
   );
 }

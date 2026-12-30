@@ -19,7 +19,7 @@ export const createPost =async (req, res)=>{
         }
 
         if(img){
-            const uploadResponse = await cloudinary.uploader.upload(img),
+            const uploadResponse = await cloudinary.uploader.upload(img)
             img = uploadResponse.secure_url
         }
 
@@ -30,7 +30,7 @@ export const createPost =async (req, res)=>{
         })
 
         await newPost.save()
-
+        await newPost.populate("user","-password")
         res.status(201).json(newPost)
 
     }catch(error){
@@ -121,10 +121,12 @@ export const likeUnlikePost = async (req, res)=>{
         if(userlikedPost){
             await Post.updateOne({_id:postId}, {$pull:{likes: userId}})
             await User.updateOne({_id:userId}, {$pull:{likedPosts: postId}})
-            res.status(200).json({message: "Post unliked succesfully"})
+
+            const updatedLikes = post.likes.filter((id)=> id.toString() !== userId.toString() )
+            res.status(200).json(updatedLikes)
         }
         else{
-            post.likes.push(userId)
+            post.likes.push(userId) 
             await User.updateOne({_id:userId}, {$push:{likedPosts: postId}})
             await post.save()
             const notification = new Notification({
@@ -133,7 +135,8 @@ export const likeUnlikePost = async (req, res)=>{
                 type:"Likes"
             })
             await notification.save()
-            res.status(200).json({message: "Post liked succesfully"})
+            const updatedLikes = post.likes
+            res.status(200).json(updatedLikes)
         }
 
     }catch(error){
@@ -165,12 +168,12 @@ export const getAllPosts = async (req, res)=>{
 export const getFollowingPost = async (req, res)=>{
     try{  
         const userId = req.user._id;
-        const user = await User.find(userId)
+        const user = await User.findById(userId)
         if(!user){
             res.status(404).json({error:"User Not found"})
         }
         const following = user.following
-        const feedPosts = await Post.find({_id: {$in: following}}).sort({createdAt: -1})
+        const feedPosts = await Post.find({user: {$in: following}}).sort({createdAt: -1})
         .populate({
             path:"user",
             select:"-password"
@@ -194,7 +197,7 @@ export const getUserPost = async (req, res)=>{
         if(!user){
             res.status(404).json({error:"User Not found"})
         }
-        const posts = await Post.findById(user._id).sort({createdAt: -1})
+        const posts =  await Post.find({user: user._id}).sort({createdAt: -1})
         .populate({
             path:"user",
             select:"-password"

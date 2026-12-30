@@ -8,7 +8,6 @@ import Sidebar from './components/common/Sidebar'
 import Notification from './pages/notification/Notification'
 import Profile from './pages/profile/Profile'
 import Rightbar from './components/common/Rightbar'
-import { Toaster } from 'react-hot-toast'
 import { useQuery } from '@tanstack/react-query'
 import { baseUrl } from './constant/url'
 import { Oval } from 'react-loader-spinner'
@@ -26,7 +25,6 @@ function App() {
           },
         })
         const data = await res.json();
-
         if (!res.ok) {
           throw new Error(data.error || "Something went wrong")
         }
@@ -56,20 +54,17 @@ function App() {
     )
   }
   return (
-    <div>
-      <Toaster position="top-right" />
-      <div className='flex  max-w-[1500px] w-[90%] mx-auto'>
+      <div className={'flex  max-w-[1500px] w-[95%] mx-auto ${ authUser ? "grid lg:grid-cols-[20%_80%_20%]" : ""}'}>
         {authUser && <Sidebar />}
         <Routes>
-          <Route path="/" element={authUser ? <HomePage /> : <Navigate to="/login" />} />
           <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" />} />
           <Route path="/signup" element={!authUser ? <SignupPage /> : <Navigate to="/" />} />
+          <Route path="/" element={authUser ? <HomePage /> : <Navigate to="/login" />} />
           <Route path="/notification" element={authUser ? <Notification /> : <Navigate to="/login" />} />
           <Route path="/profile/:username" element={authUser ? <Profile /> : <Navigate to="/login" />} />
         </Routes>
         {authUser && <Rightbar />}
       </div>
-    </div>
   )
 }
 

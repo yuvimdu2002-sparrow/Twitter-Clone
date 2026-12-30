@@ -14,6 +14,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { baseUrl } from "../../constant/url";
 import { Oval } from "react-loader-spinner";
 import toast from "react-hot-toast";
+import X_img from "../../assets/X_img.svg"
 
 
 const LoginPage = () => {
@@ -83,14 +84,16 @@ const LoginPage = () => {
 
       <div className="w-full max-w-[420px]">
         <div className="text-center mb-10">
-          <h1 className="text-5xl md:text-[100px] font-bold mb-8">𝕏</h1>
+          <div className="mb-5 flex justify-center">
+            <img src={X_img} className='size-14' alt="xicon" />
+          </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold">
-            Sign in to X
+          <h2 className="text-3xl mt-10 sm:text-4xl font-bold">
+            Welcome back ! 
           </h2>
 
           <p className="text-gray-500 mt-3">
-            Welcome back! Continue your conversation.
+          Continue your conversation.
           </p>
         </div>
 

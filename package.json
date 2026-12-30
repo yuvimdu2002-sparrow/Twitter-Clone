@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npm install && npm install --include=dev --prefix frontend && npm run build --prefix frontend",
     "start": "node ./backend/server.js",
     "dev": "nodemon ./backend/server.js"
   },
