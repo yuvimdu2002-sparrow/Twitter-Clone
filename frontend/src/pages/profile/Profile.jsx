@@ -204,6 +204,9 @@ const Profile = () => {
       onSuccess: (data) => {
         queryClient.setQueryData(["UserProfile", username], data);
         queryClient.setQueryData(["authUser"], data);
+        queryClient.invalidateQueries({
+    queryKey: ["posts", username],
+  });
         toast.success("Image updated successfully");
       },
       onError: (error) => toast.error(error.message),
