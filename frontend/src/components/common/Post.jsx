@@ -138,7 +138,7 @@ const Post = ({ post }) => {
 
   const handleCommentSubmit = (e) => {
     e.preventDefault();
-
+    e.stopPropagation();
     if (!comment.trim()) {
       return toast.error("Please enter a comment");
     }
@@ -262,16 +262,19 @@ const Post = ({ post }) => {
         {showComments && (
           <div className="mt-4 border-t border-gray-800 pt-4">
 
+          
             {/* COMMENT INPUT */}
             <form
               onSubmit={handleCommentSubmit}
               className="flex items-center gap-2"
             >
+              <Link to={`/profile/${authUser?.username}`}>
               <img
                 src={authUser?.profileImg || ProfileImg}
                 alt="Your profile"
                 className="size-8 rounded-full object-cover"
               />
+              </Link>
 
               <input
                 type="text"

@@ -54,7 +54,7 @@ function App() {
     )
   }
   return (
-      <div className={'flex  max-w-[1500px] w-[95%] mx-auto ${ authUser ? "grid lg:grid-cols-[20%_80%_20%]" : ""}'}>
+      <div className={`flex  max-w-[1500px] w-[95%] mx-auto `}>
         {authUser && <Sidebar />}
         <Routes>
           <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" />} />
@@ -62,8 +62,9 @@ function App() {
           <Route path="/" element={authUser ? <HomePage /> : <Navigate to="/login" />} />
           <Route path="/notification" element={authUser ? <Notification /> : <Navigate to="/login" />} />
           <Route path="/profile/:username" element={authUser ? <Profile /> : <Navigate to="/login" />} />
+          
         </Routes>
-        {authUser && <Rightbar />}
+        {authUser &&  <Rightbar />}
       </div>
   )
 }

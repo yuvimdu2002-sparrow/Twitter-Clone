@@ -60,7 +60,7 @@ function Sidebar() {
         { label: "Profile", icon: User, link: `/profile/${authUser.username}` },
     ];
     return (
-        <aside className=" text-white flex justify-between shrink-0 max-h-screen  border-r border-gray-800 sticky top-0 flex-col pl-2 pr-4  md:px-5 py-4">
+        <aside className="overflow-clip text-white flex justify-between shrink-0 max-h-[100dvh]  border-r border-gray-800 sticky top-0 flex-col pl-2 pr-4  md:px-5 py-4">
 
             <nav className="space-y-10">
                 <Link to={'/'} className="inline-block text-4xl font-bold  mt-6">
@@ -73,18 +73,18 @@ function Sidebar() {
                             to={link}
                             className={`flex items-center gap-5 text-lg transition w-full `}>
                             <Icon size={25} strokeWidth={1.8} />
-                            <span className='md:block hidden'>{label}</span>
+                            <span className='lg:block hidden'>{label}</span>
                         </Link>
                     ))}
                 </div>
             </nav>
 
-            <button className="md:flex items-center gap-3  md:p-3 hover:bg-white/10 rounded-full transition text-left">
+            <button className="md:flex items-center gap-3  md:p-3  rounded-full transition text-left">
                 <Link to={`/profile/${authUser?.username}`}>
                     <img src={authUser?.profileImg || ProfileImg}
-                        alt="Profile" className='size-10 md:block hidden' />
+                        alt="Profile" className='size-10 lg:block hidden rounded-full' />
                 </Link>
-                <div className="flex-1 min-w-0 md:block hidden">
+                <div className="flex-1 min-w-0 lg:block hidden">
                     <h4 className="font-bold truncate">{authUser?.fullName}</h4>
                     <p className="text-gray-500 text-sm truncate">@{authUser?.username}</p>
                 </div>

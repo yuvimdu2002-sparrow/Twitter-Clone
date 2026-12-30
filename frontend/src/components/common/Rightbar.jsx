@@ -42,7 +42,7 @@ const Rightbar = () => {
     };
 
     return (
-        <aside className={`hidden text-white lg:flex flex-col  justify-between  max-h-screen shrink-0 px-6 py-4  top-0 lg:sticky`}>
+        <aside className={`hidden text-white lg:flex flex-col md:w-[28%] justify-between overflow-auto max-h-screen shrink-0 px-6 py-4  top-0 lg:sticky`}>
             <div>
                 {/* Search */}
                 <div className="sticky top-0 bg-black pb-4 z-10">
@@ -74,7 +74,7 @@ const Rightbar = () => {
                         {visibleUser?.map((person) => (
                             <div
                                 key={person._id}
-                                className="flex items-center gap-3 px-4 py-4 hover:bg-white/5 transition"
+                                className="lg:flex !flex-wrap items-center gap-3 px-4 py-4 hover:bg-white/5 transition"
                             >
                                 <Link to={`/profile/${person?.username}`}>
                                     <img
@@ -85,7 +85,7 @@ const Rightbar = () => {
 
                                 </Link >
 
-                                <div className="flex-1 min-w-0">
+                                <div className="md:flex-1 min-w-0">
                                     <h3 className="font-bold text-sm truncate">
                                         {person.fullName}
                                     </h3>
@@ -96,7 +96,7 @@ const Rightbar = () => {
 
                                 <button
                                     onClick={(e) => toggleFollow(person._id)}
-                                    className={`rounded-full min-w-[90px] px-4 py-2 text-sm font-bold transition bg-transparent border border-gray-600 text-white active:scale-90`}>
+                                    className={`rounded-full  min-w-[90px] px-4 py-2 text-sm font-bold transition bg-transparent border border-gray-600 text-white active:scale-90`}>
                                     {isPending && variables === person._id ? <ClipLoader size={16} color="#009deb" /> : "Follow"}
                                 </button>
                             </div>

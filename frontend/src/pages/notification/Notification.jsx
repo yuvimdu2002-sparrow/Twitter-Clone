@@ -11,7 +11,7 @@ import {
 import { ClipLoader } from "react-spinners";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
-
+import {Link} from "react-router-dom"
 import { baseUrl } from "../../constant/url";
 import ProfileImg from "../../assets/profile.svg";
 
@@ -153,8 +153,8 @@ export default function Notifications() {
           >
             {tab}
             {activeTab === tab && (
-            <span className="absolute bottom-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-[#009deb]" />
-          )}
+              <span className="absolute bottom-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-[#009deb]" />
+            )}
           </button>
         ))}
 
@@ -200,9 +200,8 @@ export default function Notifications() {
         return (
           <div
             key={item._id}
-            className={`flex gap-4 border-b border-gray-800 p-4 transition hover:bg-gray-950 ${
-              !item.read ? "bg-blue-500/[0.04]" : ""
-            }`}
+            className={`flex gap-4 border-b border-gray-800 p-4 transition hover:bg-gray-950 ${!item.read ? "bg-blue-500/[0.04]" : ""
+              }`}
           >
 
             {/* NOTIFICATION ICON */}
@@ -217,13 +216,13 @@ export default function Notifications() {
             <div className="min-w-0 flex-1">
 
               <div className="flex items-start gap-3">
-
-                <img
-                  src={item.from?.profileImg || ProfileImg}
-                  alt={item.from?.username || "User"}
-                  className="size-10 shrink-0 rounded-full border border-gray-800 object-cover"
-                />
-
+                <Link to={`/profile/${item.from?.username}`}>
+                  <img
+                    src={item.from?.profileImg || ProfileImg}
+                    alt={item.from?.username || "User"}
+                    className="size-10 shrink-0 rounded-full border border-gray-800 object-cover"
+                  />
+                </Link>
                 <div className="min-w-0 flex-1">
 
                   <p className="break-words text-sm leading-6">
