@@ -80,7 +80,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen  bg-black text-white flex items-center min-w-full justify-center px-4 py-10">
+    <div className="min-h-screen max-h-screen bg-black text-white flex items-center min-w-full justify-center px-4 py-10">
 
       <div className="w-full max-w-[420px]">
         <div className="text-center mb-10">
