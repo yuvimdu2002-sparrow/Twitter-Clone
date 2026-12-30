@@ -77,14 +77,8 @@ const Post = ({ post }) => {
     },
 
     onSuccess: (updatedLikes) => {
-      queryClient.setQueryData(["posts"], (oldData) => {
-        if (!Array.isArray(oldData)) return oldData;
-
-        return oldData.map((p) =>
-          p._id === post._id
-            ? { ...p, likes: updatedLikes }
-            : p
-        );
+      queryClient.invalidateQueries({
+        queryKey: ["posts"],
       });
     },
 

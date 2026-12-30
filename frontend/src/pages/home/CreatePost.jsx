@@ -59,9 +59,7 @@ const CreatePost = () => {
         fileInputRef.current.value = "";
       }
 
-      queryClient.setQueryData( ["posts"], (oldData)=>{
-          return [data, ...oldData]
-      } )
+      queryClient.invalidateQueries(["posts"])
     },
 
     onError: (error) => {
