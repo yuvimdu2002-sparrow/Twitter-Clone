@@ -215,7 +215,7 @@ const SignupPage = () => {
                 </form>
 
                 <div className="space-y-4 mt-4 max-md:block hidden">
-                    <button className="w-full bg-white text-black rounded-full py-3 px-6 font-semibold flex items-center justify-center gap-3 hover:-translate-y-1 transition">
+                    <button className="w-full pointer-events-none opacity-50 bg-white text-black rounded-full py-3 px-6 font-semibold flex items-center justify-center gap-3 hover:-translate-y-1 transition">
                         <GoogleIcon />
                         Sign up with Google
                     </button>
