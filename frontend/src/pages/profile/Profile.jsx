@@ -336,7 +336,7 @@ const Profile = () => {
   ];
 
   return (
-    <main className="relative min-h-screen  w-full border-r border-gray-800 bg-black text-white">
+    <main className="relative max-md:max-h-[100dvh] overflow-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]  w-full border-r border-gray-800 bg-black text-white">
 
       <header className="sticky flex items-center gap-4 top-0 z-20 border-b border-gray-800 bg-black/85 p-4 backdrop-blur-xl">
         <ArrowLeft size={20} className="cursor-pointer" onClick={() => navigate(-1)} />

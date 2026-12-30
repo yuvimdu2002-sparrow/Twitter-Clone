@@ -11,7 +11,7 @@ const HomePage = () => {
   const [activeTab, setActiveTab] = useState("For you");
 
   return (
-    <main className="min-h-screen w-full min-w-0 border-r border-gray-800 bg-black text-white">
+    <main className="max-md:max-h-[100dvh] overflow-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] w-full min-w-0 border-r border-gray-800 bg-black text-white">
       <FeedHeader activeTab={activeTab} setActiveTab={setActiveTab} />
       <CreatePost  />
       <Posts feedType={activeTab}/>

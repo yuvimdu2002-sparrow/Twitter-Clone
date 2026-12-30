@@ -116,7 +116,7 @@ export default function Notifications() {
   };
 
   return (
-    <div className="min-h-screen w-full border-x border-gray-800 bg-black text-white">
+    <div className="max-md:max-h-[100dvh] overflow-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] w-full border-x border-gray-800 bg-black text-white">
 
       {/* HEADER */}
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-800 bg-black p-4 ">

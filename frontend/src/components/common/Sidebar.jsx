@@ -60,7 +60,7 @@ function Sidebar() {
         { label: "Notifications", icon: Bell, link: "/notification" },
     ];
     return (
-        <aside className="overflow-clip text-white flex justify-between shrink-0 h-[100dvh]  border-r border-gray-800 sticky top-0 flex-col pl-2 pr-4  md:px-5 py-4">
+        <aside className="overflow-clip text-white flex justify-between shrink-0 h-[100dvh] max-h-[100dvh] border-r border-gray-800 md:sticky top-0 flex-col pl-2 pr-4  md:px-5 py-4">
 
             <nav className="space-y-10">
                 <Link to={'/'} className="inline-block text-4xl font-bold  mt-6">

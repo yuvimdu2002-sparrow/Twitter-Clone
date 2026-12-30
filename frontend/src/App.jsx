@@ -54,7 +54,7 @@ function App() {
     )
   }
   return (
-      <div className={`flex  max-w-[1500px] w-[95%] mx-auto `}>
+      <div className={`flex  max-w-[1500px] w-[95%]  mx-auto `}>
         {authUser && <Sidebar />}
         <Routes>
           <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" />} />

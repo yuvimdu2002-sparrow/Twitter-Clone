@@ -93,9 +93,9 @@ const SignupPage = () => {
     };
 
     return (
-        <div className="min-h-screen max-h-screen bg-black text-white max-lg:gap-10 grid md:grid-cols-2 max-w-[1400px] lg:w-[70%] mx-auto items-center">
+        <div className="min-h-screen  bg-black text-white max-lg:gap-10 grid md:grid-cols-2 max-w-[1400px] lg:w-[70%] mx-auto items-center">
 
-            <div className="hidden md:flex flex-col items-center justify-center">
+            <div className="hidden md:flex py-10 flex-col items-center justify-center">
                 <h2 className="text-3xl max-md:hidden font-bold mb-4">
                     Join today.
                 </h2>
