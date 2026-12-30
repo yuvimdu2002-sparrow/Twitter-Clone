@@ -1,1 +1,1 @@
-export const baseUrl =  "http://localhost:5000"  || "https://twitter-clone-dev-yuvi.onrender.com"
+export const baseUrl =   "https://twitter-clone-dev-yuvi.onrender.com"
